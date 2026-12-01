@@ -1,9 +1,23 @@
-from django.http import HttpResponse
+from django.contrib.auth import get_user_model
+from rest_framework import generics,permissions
+from .serializers import RegisterSerializer,UserSerializer
 
-def home(request):
-    return HttpResponse("MediAssist AI - Your Healthcare Information Assistant")
+User=get_user_model()
 
-def about(request):
-    return HttpResponse("MediAssist AI provides accessible healthcare information.")
 
-# Create your views here.
+class RegisterView(generics.CreateAPIView):
+    queryset=User.objects.all()
+    serializer_class=RegisterSerializer
+    permission_classes=[permissions.AllowAny]
+
+
+class CurrentUserView(generics.RetrieveAPIView):
+    serializer_class=UserSerializer
+    permission_classes=[permissions.IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
+
+
+
+

@@ -11,4 +11,6 @@ urlpatterns = [
     path("categories/<int:pk>/", HealthCategoryDetailView.as_view(), name="category-detail"),
     path("articles/", HealthArticleListCreateView.as_view(), name="article-list"),
     path("articles/<int:pk>/", HealthArticleDetailView.as_view(), name="article-detail"),
+
+    
 ]
