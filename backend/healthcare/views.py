@@ -1,4 +1,4 @@
-from rest_framework import generics
+from rest_framework import generics,filters
 from .permissions import IsAdminOrReadOnly
 from .models import HealthArticle,HealthCategory
 from .serializers import HealthArticleSerializer,HealthCategorySerializer
@@ -18,6 +18,10 @@ class HealthCategoryDetailView(generics.RetrieveUpdateDestroyAPIView):
 class HealthArticleListCreateView(generics.ListCreateAPIView):
     queryset = HealthArticle.objects.select_related('category').all()
     serializer_class = HealthArticleSerializer
+
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['title', 'content']
+    
     permission_classes = [IsAdminOrReadOnly]
 
 class HealthArticleDetailView(generics.RetrieveUpdateDestroyAPIView):
